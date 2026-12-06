@@ -1,25 +1,25 @@
-# Asjad Pathan — Developer Portfolio
+# Asjad Pathan — Developer & AI Builder Portfolio
 
-Personal portfolio for **Asjad Afzal Pathan**, a Computer Science & Engineering student interested in full-stack development and practical AI.
+Personal portfolio for **Asjad Afzal Pathan**, a Computer Science & Engineering student interested in full-stack development, AI and practical product building.
 
 **Live site:** https://asjadpathan31.github.io/portfolio/
 
 ## Built with
 - HTML5
-- CSS3 (responsive layouts, custom 3D CSS artwork and motion)
+- CSS3 — responsive editorial layout, CSS illustrations and motion
 - Vanilla JavaScript
 - Google Fonts
 
 ## Features
-- Responsive desktop and mobile layout
-- Custom geometric hero artwork and project illustrations
-- About, technical toolkit, selected projects and contact sections
-- Accessible navigation, keyboard escape handling and reduced-motion support
+- Reference-inspired portfolio flow: hero, background, journey, impact, skills, selected work and contact
+- Responsive navigation and layouts for desktop and mobile
+- Custom CSS illustrations for the hero and project previews
+- Subtle interaction, smooth scrolling and reduced-motion support
 - No build step or framework dependency
 
 ## Run locally
 
-Clone the repository and open `index.html` in a browser. Alternatively, run a local static server:
+Open `index.html` in a browser, or run:
 
 ```bash
 python -m http.server 8000
@@ -31,8 +31,6 @@ Then visit http://localhost:8000.
 - [EstateX Light](https://github.com/Asjadpathan31/EstateX-light)
 - [FitTrack Pro](https://github.com/Asjadpathan31/fittrack-pro)
 - [EstateX](https://github.com/Asjadpathan31/EstateX)
-
-Descriptions on the site are intentionally high-level. Visit each repository for implementation details and current status.
 
 ## Profiles
 - [GitHub](https://github.com/Asjadpathan31)
