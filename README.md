@@ -1,39 +1,25 @@
 # Asjad Pathan — Developer Portfolio
 
-Personal portfolio website for **Asjad Afzal Pathan**, focused on full-stack development and practical AI engineering.
+Personal portfolio for **Asjad Afzal Pathan**, a Computer Science & Engineering student interested in full-stack development and practical AI.
 
-> Building intelligent products. Engineering real-world solutions.
-
-## Live site
-
-- Portfolio: https://asjadpathan31.github.io/portfolio/
-- GitHub: https://github.com/Asjadpathan31
+**Live site:** https://asjadpathan31.github.io/portfolio/
 
 ## Built with
-
 - HTML5
-- CSS3 (responsive layouts, visual effects, and animations)
+- CSS3 (responsive layouts, custom 3D CSS artwork and motion)
 - Vanilla JavaScript
-- Canvas API for the animated background
+- Google Fonts
 
-## Highlights
-
-- Responsive single-page portfolio
-- Animated space-inspired visual system
-- About, skills, selected projects, and contact sections
-- Project links to source repositories
-- Reduced-motion and accessibility improvements are part of the ongoing refinement roadmap
+## Features
+- Responsive desktop and mobile layout
+- Custom geometric hero artwork and project illustrations
+- About, technical toolkit, selected projects and contact sections
+- Accessible navigation, keyboard escape handling and reduced-motion support
+- No build step or framework dependency
 
 ## Run locally
 
-No build step is required.
-
-```bash
-git clone https://github.com/Asjadpathan31/portfolio.git
-cd portfolio
-```
-
-Open `index.html` in a browser, or use a local static server:
+Clone the repository and open `index.html` in a browser. Alternatively, run a local static server:
 
 ```bash
 python -m http.server 8000
@@ -41,23 +27,15 @@ python -m http.server 8000
 
 Then visit http://localhost:8000.
 
-## Selected projects
+## Featured repositories
+- [EstateX Light](https://github.com/Asjadpathan31/EstateX-light)
+- [FitTrack Pro](https://github.com/Asjadpathan31/fittrack-pro)
+- [EstateX](https://github.com/Asjadpathan31/EstateX)
 
-| Project | Description | Source |
-|---|---|---|
-| EstateX Light | Real-estate platform with React frontend and Flask backend | [Repository](https://github.com/Asjadpathan31/EstateX-light) |
-| Smart College Complaint System | Complaint workflows, role-based access, dashboards, and MySQL reporting | [Repository](https://github.com/Asjadpathan31/SmartCollegeComplaint-system) |
-| FitTrack Pro | Fitness tracking project | [Repository](https://github.com/Asjadpathan31/fittrack-pro) |
+Descriptions on the site are intentionally high-level. Visit each repository for implementation details and current status.
 
-Project descriptions are intentionally concise. Verify the current feature set, setup steps, and deployment status in each source repository before relying on a demo.
-
-## Contact
-
-- GitHub: https://github.com/Asjadpathan31
-- LinkedIn: https://www.linkedin.com/in/asjad-pathan/
-
-For collaboration, internships, or project discussions, reach out through either profile.
-
----
+## Profiles
+- [GitHub](https://github.com/Asjadpathan31)
+- [LinkedIn](https://www.linkedin.com/in/asjad-pathan/)
 
 © Asjad Afzal Pathan
