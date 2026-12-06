@@ -1,29 +1,14 @@
-import * as THREE from "three";
-import {gsap} from "gsap";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
-import Lenis from "lenis";
-gsap.registerPlugin(ScrollTrigger);
-const lenis=new Lenis();lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-const nav=document.querySelector("nav"),menu=document.querySelector(".menu");
-menu.onclick=()=>nav.classList.toggle("open");nav.querySelectorAll("a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
-document.querySelector("#year").textContent=new Date().getFullYear();
-const canvas=document.querySelector("#scene"),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,100);
-camera.position.set(0,0,7);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-scene.add(new THREE.AmbientLight(0xffffff,.7));
-const key=new THREE.PointLight(0xffc69a,95);key.position.set(3,3,4);scene.add(key);
-const rim=new THREE.PointLight(0x9c6954,70);rim.position.set(-4,-2,-3);scene.add(rim);
-const sculpture=new THREE.Group();scene.add(sculpture);
-const gold=new THREE.MeshPhysicalMaterial({color:0xc99b76,metalness:.92,roughness:.19,clearcoat:1,clearcoatRoughness:.12});
-const dark=new THREE.MeshPhysicalMaterial({color:0x777d85,metalness:1,roughness:.24});
-const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.92,2),dark);sculpture.add(core);
-[0,1,2].forEach((n)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(1.38+n*.18,.035,gold===null?8:12,160),gold);ring.rotation.set(.7+n*.8,.25+n*.6,.35+n*.5);sculpture.add(ring)});
-const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.72,.12,180,18,2,5),gold);knot.rotation.set(.8,.2,.4);sculpture.add(knot);
-const dustGeo=new THREE.BufferGeometry(),dust=new Float32Array(450*3);for(let i=0;i<dust.length;i++)dust[i]=(Math.random()-.5)*8;dustGeo.setAttribute("position",new THREE.BufferAttribute(dust,3));scene.add(new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xc58a62,size:.018,transparent:true,opacity:.65})));
-const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.x=innerWidth<650?0:.25;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);resize();
-let mx=0,my=0;addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5)*.6;my=(e.clientY/innerHeight-.5)*.5});
-gsap.to(sculpture.rotation,{y:Math.PI*2,duration:32,repeat:-1,ease:"none"});
-gsap.to(sculpture.position,{y:.12,duration:3.5,yoyo:true,repeat:-1,ease:"sine.inOut"});
-gsap.utils.toArray(".section-head,.section-intro,.project,.about-grid,.stack-head,.stack-grid>div,.contact h2").forEach(el=>gsap.from(el,{y:35,opacity:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
-function frame(){sculpture.rotation.x+=(my-sculpture.rotation.x)*.025;sculpture.rotation.z+=(mx-sculpture.rotation.z)*.025;renderer.render(scene,camera);requestAnimationFrame(frame)}frame();
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){lenis.destroy();gsap.globalTimeline.pause();}
+document.addEventListener("DOMContentLoaded",function(){
+  var year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+  var toggle=document.getElementById("menuToggle"),nav=document.getElementById("nav");
+  if(toggle&&nav){
+    function close(){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");}
+    toggle.addEventListener("click",function(){var open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));toggle.setAttribute("aria-label",open?"Open navigation":"Close navigation");nav.classList.toggle("open",!open);});
+    nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close);});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+    window.addEventListener("resize",function(){if(window.innerWidth>680)close();});
+  }
+  var reveal=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});},{threshold:.12});reveal.forEach(function(el){observer.observe(el);});}
+  else{reveal.forEach(function(el){el.classList.add("visible");});}
+});
