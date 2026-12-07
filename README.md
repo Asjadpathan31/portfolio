@@ -1,39 +1,14 @@
-# Asjad Pathan — Developer & AI Builder Portfolio
+# Asjad Pathan — Portfolio
 
-Personal portfolio for **Asjad Afzal Pathan**, a Computer Science & Engineering student interested in full-stack development, AI and practical product building.
-
-**Live site:** https://asjadpathan31.github.io/portfolio/
-
-## Built with
-- HTML5
-- CSS3 — responsive editorial layout, CSS illustrations and motion
-- Vanilla JavaScript
-- Google Fonts
-
-## Features
-- Reference-inspired portfolio flow: hero, background, journey, impact, skills, selected work and contact
-- Responsive navigation and layouts for desktop and mobile
-- Custom CSS illustrations for the hero and project previews
-- Subtle interaction, smooth scrolling and reduced-motion support
-- No build step or framework dependency
+Fresh rebuild: cinematic portrait hero + futuristic project showcase. Responsive static site with CSS-built illustrative project artwork, subtle reveal animations, mobile navigation and reduced-motion support.
 
 ## Run locally
+`python -m http.server 8000` then open http://localhost:8000.
 
-Open `index.html` in a browser, or run:
+## Deploy
+GitHub Pages is configured via the repository's existing Actions workflow. Push to main to deploy.
 
-```bash
-python -m http.server 8000
-```
+## Featured projects
+CareerOS · EstateX · FitTrack Pro · BadgeLab · Hotel Management
 
-Then visit http://localhost:8000.
-
-## Featured repositories
-- [EstateX Light](https://github.com/Asjadpathan31/EstateX-light)
-- [FitTrack Pro](https://github.com/Asjadpathan31/fittrack-pro)
-- [EstateX](https://github.com/Asjadpathan31/EstateX)
-
-## Profiles
-- [GitHub](https://github.com/Asjadpathan31)
-- [LinkedIn](https://www.linkedin.com/in/asjad-pathan/)
-
-© Asjad Afzal Pathan
+The project cover art is illustrative interface artwork, not screenshots of live apps. Portrait: `assets/asjad-portrait.webp`.
